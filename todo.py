@@ -1,5 +1,3 @@
-tasks = []
-
 def load_tasks():
     try:
         with open("tasks.txt", "r") as file:
@@ -17,14 +15,14 @@ tasks = load_tasks()
 while True:
     print("\n1. Add Task")
     print("2. View Tasks")
-    print("3. Delete Task")
+    print("3. Complete Task")
     print("4. Exit")
 
     choice = input("Choose: ")
 
     if choice == "1":
         task = input("Enter task: ")
-        tasks.append(task)
+        tasks.append("[ ] " + task)
         save_tasks(tasks)
         print("Task added!")
 
@@ -41,12 +39,16 @@ while True:
         for i, task in enumerate(tasks, start=1):
             print(f"{i}. {task}")
 
-        number = int(input("Task number to delete: "))
+        number = int(input("Task number to complete: "))
 
         if 1 <= number <= len(tasks):
-            removed = tasks.pop(number - 1)
+            task_text = tasks[number - 1][4:]
+
+            tasks[number - 1] = "[✓] " + task_text
+
             save_tasks(tasks)
-            print(f"Deleted: {removed}")
+
+            print("Task marked as completed!")
 
     elif choice == "4":
         break
